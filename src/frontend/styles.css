@@ -1,0 +1,435 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #1a1a2e;
+  --color-surface: #16213e;
+  --color-surface-hover: #1a2744;
+  --color-border: #2a3a5c;
+  --color-text: #e0e0e0;
+  --color-text-muted: #8892a4;
+  --color-text-dim: #5a6478;
+
+  --color-blocked: #f97316;
+  --color-blocked-bg: rgba(249, 115, 22, 0.08);
+  --color-blocked-border: rgba(249, 115, 22, 0.4);
+
+  --color-done: #22c55e;
+  --color-done-bg: rgba(34, 197, 94, 0.08);
+  --color-done-border: rgba(34, 197, 94, 0.4);
+
+  --color-working: #3b82f6;
+  --color-working-bg: rgba(59, 130, 246, 0.06);
+  --color-working-border: rgba(59, 130, 246, 0.3);
+
+  --color-stale: #6b7280;
+  --color-stale-bg: rgba(107, 114, 128, 0.06);
+  --color-stale-border: rgba(107, 114, 128, 0.3);
+
+  --color-ended: #374151;
+
+  --radius: 8px;
+  --radius-sm: 4px;
+
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ===== App Layout ===== */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.connection-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-done);
+}
+
+.app-main {
+  flex: 1;
+  overflow: auto;
+}
+
+/* ===== Tab Bar ===== */
+.tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.tab-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tab-item:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.tab-active {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tab-dot-blocked {
+  background: var(--color-blocked);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.tab-dot-working {
+  background: var(--color-working);
+}
+
+.tab-dot-done {
+  background: var(--color-done);
+}
+
+.tab-dot-idle {
+  background: var(--color-stale);
+}
+
+.tab-close {
+  font-size: 11px;
+  color: var(--color-text-dim);
+  cursor: pointer;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.tab-close:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-dim);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tab-add:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.tab-name {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== Split Pane Container ===== */
+.pane-container {
+  height: 100%;
+  padding: 8px;
+}
+
+.single-pane {
+  display: flex;
+  padding: 8px;
+}
+
+.resize-handle {
+  width: 4px;
+  margin: 0 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.15s;
+  cursor: col-resize;
+}
+
+.resize-handle:hover,
+.resize-handle[data-resize-handle-active] {
+  background: var(--color-working);
+}
+
+/* ===== Session Pane ===== */
+.session-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  height: 100%;
+  overflow: hidden;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.session-blocked {
+  border-color: var(--color-blocked-border);
+  background: var(--color-blocked-bg);
+  animation: pulse-blocked 2s ease-in-out infinite;
+}
+
+.session-done {
+  border-color: var(--color-done-border);
+  background: var(--color-done-bg);
+  animation: glow-done 1.5s ease-out;
+}
+
+.session-working {
+  border-color: var(--color-working-border);
+  background: var(--color-working-bg);
+}
+
+.session-stale {
+  border-color: var(--color-stale-border);
+  background: var(--color-stale-bg);
+  opacity: 0.7;
+}
+
+.session-ended {
+  border-color: var(--color-ended);
+  opacity: 0.5;
+}
+
+.session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.session-name {
+  font-weight: 600;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-message {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-timing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-text-dim);
+  margin-top: auto;
+}
+
+.session-uptime {
+  font-size: 11px;
+}
+
+/* ===== Status Badge ===== */
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-working {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--color-working);
+}
+
+.badge-blocked {
+  background: rgba(249, 115, 22, 0.2);
+  color: var(--color-blocked);
+  animation: pulse-badge 1.5s ease-in-out infinite;
+}
+
+.badge-done {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--color-done);
+}
+
+.badge-ended {
+  background: rgba(107, 114, 128, 0.15);
+  color: var(--color-stale);
+}
+
+.badge-stale {
+  background: rgba(107, 114, 128, 0.1);
+  color: var(--color-text-dim);
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: var(--color-text-muted);
+  gap: 12px;
+  padding: 40px;
+}
+
+.empty-icon {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--color-text-dim);
+  opacity: 0.3;
+}
+
+.empty-state h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.empty-state p {
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.empty-hint code {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--color-working);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* ===== Animations ===== */
+@keyframes pulse-blocked {
+  0%, 100% {
+    border-color: var(--color-blocked-border);
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+  }
+  50% {
+    border-color: var(--color-blocked);
+    box-shadow: 0 0 12px 2px rgba(249, 115, 22, 0.15);
+  }
+}
+
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+@keyframes glow-done {
+  0% {
+    border-color: var(--color-done);
+    box-shadow: 0 0 20px 4px rgba(34, 197, 94, 0.3);
+  }
+  100% {
+    border-color: var(--color-done-border);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-dim);
+}
