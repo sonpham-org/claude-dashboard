@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useSessions, projectName } from './useSessions'
 import type { Session, SessionStatus } from '../types'
 
 export function useNotifications() {
-  const sessions = useSessions((s) => s.getSessions())
+  const sessionsMap = useSessions((s) => s.sessions)
+  const sessions = useMemo(() => Array.from(sessionsMap.values()), [sessionsMap])
   const prevStatusRef = useRef<Map<string, SessionStatus>>(new Map())
 
   // Request notification permission on mount

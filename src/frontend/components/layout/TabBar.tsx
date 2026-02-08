@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { useTabs } from '../../hooks/useTabs'
 import { useSessions } from '../../hooks/useSessions'
 import type { Tab, AggregatedStatus, Session } from '../../types'
@@ -20,7 +21,8 @@ const STATUS_DOT_CLASS: Record<AggregatedStatus, string> = {
 function TabItem({ tab, isActive }: { tab: Tab; isActive: boolean }) {
   const setActiveTab = useTabs((s) => s.setActiveTab)
   const removeTab = useTabs((s) => s.removeTab)
-  const allSessions = useSessions((s) => s.getSessions())
+  const sessionsMap = useSessions((s) => s.sessions)
+  const allSessions = useMemo(() => Array.from(sessionsMap.values()), [sessionsMap])
   const tabSessions =
     tab.id === 'default'
       ? allSessions

@@ -23,6 +23,7 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url));
 // ---------------------------------------------------------------------------
 
 const PORT = parseInt(process.env.CLAUDE_DASHBOARD_PORT || '19832', 10);
+const HOST = process.env.CLAUDE_DASHBOARD_HOST || '0.0.0.0';
 const STALE_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes
 const STALE_CHECK_INTERVAL_MS = 30 * 1000; // check every 30s
 const DIST_DIR = join(__dirname, '..', 'dist');
@@ -358,8 +359,8 @@ async function start(port = PORT) {
   startStaleDetection();
 
   return new Promise((resolve) => {
-    httpServer.listen(port, '127.0.0.1', () => {
-      console.log(`[claude-dashboard] Server running at http://127.0.0.1:${port}`);
+    httpServer.listen(port, HOST, () => {
+      console.log(`[claude-dashboard] Server running at http://${HOST}:${port}`);
       console.log(`[claude-dashboard] WebSocket at ws://127.0.0.1:${port}/ws`);
       console.log(`[claude-dashboard] Hook endpoint: POST http://127.0.0.1:${port}/hook`);
       console.log(`[claude-dashboard] Sessions: ${sessions.size} active`);

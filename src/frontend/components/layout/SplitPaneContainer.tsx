@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { PanelGroup, Panel, PanelResizeHandle } from 'react-resizable-panels'
 import { useSessions } from '../../hooks/useSessions'
 import { useTabs } from '../../hooks/useTabs'
@@ -20,7 +21,8 @@ function sortSessions(sessions: Session[]): Session[] {
 
 export function SplitPaneContainer() {
   const activeTabId = useTabs((s) => s.activeTabId)
-  const allSessions = useSessions((s) => s.getSessions())
+  const sessionsMap = useSessions((s) => s.sessions)
+  const allSessions = useMemo(() => Array.from(sessionsMap.values()), [sessionsMap])
 
   const tabSessions =
     activeTabId === 'default'
